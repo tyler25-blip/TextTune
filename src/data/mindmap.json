@@ -1,0 +1,149 @@
+{
+  "scenario": "paper",
+  "layout": "tree",
+  "title": "The Semantic Reader Project",
+  "subtitle": "Lo, Chang et al. · arXiv 2303.14334",
+  "axisHint": "Problem → Systems → Vision",
+  "root": {
+    "id": "root",
+    "title": "Intelligent, interactive, accessible reading interfaces — even atop legacy PDFs",
+    "blurb": "Can recent advances in AI and HCI power reading interfaces for research papers, even when the underlying document is still a static PDF?",
+    "meta": "§1",
+    "func": "Thesis",
+    "children": [
+      {
+        "id": "discovery",
+        "title": "Discovery",
+        "blurb": "Following citations is how scholars find new papers, but tens to hundreds of inline citations per paper can overwhelm a reader.",
+        "meta": "§2",
+        "func": "Theme",
+        "children": [
+          {
+            "id": "citesee",
+            "title": "CiteSee",
+            "blurb": "Colors inline citations based on a reader's reading history and library, so familiar and unfamiliar papers stand out.",
+            "meta": "§2.1",
+            "func": "System"
+          },
+          {
+            "id": "citeread",
+            "title": "CiteRead",
+            "blurb": "Finds later papers that cite the one you're reading and drops their commentary into the margin as notes.",
+            "meta": "§2.2",
+            "func": "System"
+          }
+        ]
+      },
+      {
+        "id": "efficiency",
+        "title": "Efficiency",
+        "blurb": "Scholars read non-linearly, jumping to what they need, but often don't know precisely where to find it in a paper.",
+        "meta": "§3",
+        "func": "Theme",
+        "collapsed": true,
+        "children": [
+          {
+            "id": "scim",
+            "title": "Scim",
+            "blurb": "Automatically highlights sentences by discourse facet (objective, novelty, method, results) to guide skimming.",
+            "meta": "§3.1",
+            "func": "System"
+          },
+          {
+            "id": "ocean",
+            "title": "Ocean",
+            "blurb": "Gives low-vision readers viewport-preserving hyperlinks and lets them author their own links between passages.",
+            "meta": "§3.2",
+            "func": "System"
+          }
+        ]
+      },
+      {
+        "id": "comprehension",
+        "title": "Comprehension",
+        "blurb": "Papers are dense with unfamiliar terms and symbols, which is especially hard for readers outside a paper's domain.",
+        "meta": "§4",
+        "func": "Theme",
+        "collapsed": true,
+        "children": [
+          {
+            "id": "scholarphi",
+            "title": "ScholarPhi",
+            "blurb": "Shows pop-up glosses for terms and symbols, letting readers see every definition in a formula at once.",
+            "meta": "§4.1",
+            "func": "System"
+          },
+          {
+            "id": "paperplain",
+            "title": "Paper Plain",
+            "blurb": "Generates plain-language “gists” of dense sections using an LLM, accessed by clicking a flag by the header.",
+            "meta": "§4.2",
+            "func": "System"
+          },
+          {
+            "id": "papeo",
+            "title": "Papeo",
+            "blurb": "Links segments of a research talk video to matching paper passages, so readers can switch fluidly between them.",
+            "meta": "§4.3",
+            "func": "System"
+          }
+        ]
+      },
+      {
+        "id": "synthesis",
+        "title": "Synthesis",
+        "blurb": "Combining knowledge scattered across many papers is effortful, but essential for spotting gaps and opportunities.",
+        "meta": "§5",
+        "func": "Theme",
+        "collapsed": true,
+        "children": [
+          {
+            "id": "threddy",
+            "title": "Threddy",
+            "blurb": "Lets readers clip sentences from related-work sections into a sidebar, organized into persistent research threads.",
+            "meta": "§5.1",
+            "func": "System"
+          },
+          {
+            "id": "relatedly",
+            "title": "Relatedly",
+            "blurb": "Lets readers search and explore related-work paragraphs across many papers to quickly build a topic overview.",
+            "meta": "§5.2",
+            "func": "System"
+          }
+        ]
+      },
+      {
+        "id": "accessibility",
+        "title": "Accessibility",
+        "blurb": "Static PDFs are notoriously incompatible with screen readers and hard to read on mobile devices.",
+        "meta": "§6",
+        "func": "Theme",
+        "collapsed": true,
+        "children": [
+          {
+            "id": "scia11y",
+            "title": "SciA11y",
+            "blurb": "Automatically converts millions of academic PDFs into accessible HTML for screen readers and small screens.",
+            "meta": "§6",
+            "func": "System"
+          }
+        ]
+      },
+      {
+        "id": "product",
+        "title": "Semantic Reader product",
+        "blurb": "A free, freely available reading interface that integrates research features as they mature, grown to 10k weekly users.",
+        "meta": "§1",
+        "func": "Deployment"
+      },
+      {
+        "id": "open-resources",
+        "title": "Open resources",
+        "blurb": "Open-source software, trained AI models, and open datasets released to support continued community research.",
+        "meta": "§1",
+        "func": "Infrastructure"
+      }
+    ]
+  }
+}

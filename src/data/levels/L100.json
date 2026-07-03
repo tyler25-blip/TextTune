@@ -1,0 +1,220 @@
+{
+  "level": 100,
+  "voice": "original",
+  "blocks": [
+    {
+      "kind": "h2",
+      "text": "Introduction",
+      "source": "intro"
+    },
+    {
+      "kind": "p",
+      "text": "The exponential growth of scientific publication and increasing interdisciplinary nature of scientific progress makes it increasingly hard for scholars to keep up with the latest developments. Academic search engines help scholars discover research papers, and automated summarization helps scholars triage between them. But when it comes to actually reading research papers, the process, based on a static PDF format, has remained largely unchanged for many decades. This is a problem because digesting technical research papers is difficult.",
+      "source": "intro"
+    },
+    {
+      "kind": "p",
+      "text": "In contrast, interactive and personalized documents have seen significant adoption outside of academic research. News websites often present interactive articles with explorable visualizations, and e-readers such as the Kindle provide in-situ context, showing inline term definitions and tracking characters in a long novel. Millions of research papers, however, remain locked in the rigid and static PDF format, whose low-level syntax makes it extremely difficult for systems to access semantic content, augment interactivity, or even provide basic reading functionality for assistive tools like screen readers.",
+      "source": "intro"
+    },
+    {
+      "kind": "p",
+      "text": "Fortunately, recent work on layout-aware document parsing and large language models show promise for accessing the content of PDF documents, and building systems that can better understand their semantics. This raises an exciting challenge: Can we create intelligent, interactive, and accessible reading interfaces for research papers, even atop existing PDFs?",
+      "source": "intro"
+    },
+    {
+      "kind": "p",
+      "text": "To explore this question, we present the Semantic Reader Project, a broad collaborative effort across multiple non-profit, industry, and academic institutions to create interactive, intelligent reading interfaces for research papers. This project consists of three pillars: research, product, and open science resources. On the research front, we combine AI and HCI research to design novel, AI-powered interactive reading interfaces addressing challenges faced by today's scholars, and we conduct usability studies that clarify their benefits. On the product front, we are developing the Semantic Reader, a freely available reading interface that integrates features from research prototypes as they mature. Finally, we are developing and releasing open science resources, including open-source software, AI models, and open datasets, to support continued work in this area.",
+      "source": "intro"
+    },
+    {
+      "kind": "figure",
+      "src": "figures/fig1.png",
+      "figNo": 1,
+      "text": "The Semantic Reader Project consists of research, product, and open science resources. The free Semantic Reader product supports standard reading features, integration with Semantic Scholar, useful augmentations atop the existing PDF (e.g. in-situ Paper Cards when clicking inline citations), and integration with third-party features.",
+      "source": "intro"
+    },
+    {
+      "kind": "p",
+      "text": "We structure our discussion around five broad challenges faced by readers of research papers. Discovery: following citations is a main strategy scholars use to find relevant papers, but keeping track of large numbers of citations can be overwhelming. Efficiency: the growth of publication makes it difficult for scholars to keep up-to-date, and they need to skim and read many papers while capturing enough detail in each. Comprehension: papers can be dense and contain terms unfamiliar either because the author newly introduces them or assumes prerequisite domain knowledge. Synthesis: the sensemaking process of synthesizing knowledge scattered across multiple papers is effortful but important. Accessibility: static PDFs are notoriously incompatible with screen readers, a significant barrier for blind and low vision readers, and difficult to read on mobile devices.",
+      "source": "intro"
+    },
+    {
+      "kind": "p",
+      "text": "Specifically, we present ten research prototypes developed in the Semantic Reader Project—CiteSee, CiteRead, Scim, Ocean, ScholarPhi, Paper Plain, Papeo, Threddy, Relatedly, and SciA11y—and explain how they address these reading challenges. We conclude by discussing ongoing research opportunities in AI and HCI for the future of scholarly reading interfaces, and provide pointers to our production reading interface and open resources to invite the broader research community to join our effort.",
+      "source": "intro"
+    },
+    {
+      "kind": "h2",
+      "text": "Unlocking Citations for Discovery",
+      "source": "discovery"
+    },
+    {
+      "kind": "p",
+      "text": "Scholars use many methods to discover relevant research papers, including search engines, word of mouth, and browsing familiar venues. However, once they find one paper, it's especially common to use its references and citations to further expand their knowledge, a behavior sometimes called forward/backward chaining or footnote chasing. Supporting this, one popular feature in the Semantic Reader is in-situ Paper Cards that pop up when readers click an inline citation, dramatically reducing the interaction cost of jumping back-and-forth to the reference list. Despite this, during literature reviews readers may still be overwhelmed trying to make sense of the tens to hundreds of inline citations in each paper. Conversely, when reading a given paper, a reader cannot see relevant follow-on papers that later cited it. Here we discuss how interactive reading interfaces can help scholars explore citations in both directions with two systems, CiteSee and CiteRead.",
+      "source": "discovery"
+    },
+    {
+      "kind": "p",
+      "text": "Research paper discovery via inline citations in a reading interface is important but under-explored; one study estimates that exploring inline citations accounts for around one in five research paper discoveries during active research. However, some inline citations are more relevant to the current reader than others, and citations to the same paper often have different surface forms across papers, making it hard for readers to track what they should explore. To address this, CiteSee provides a personalized reading experience by automatically resolving inline citations to research paper entities in our academic graph, and visually augmenting them based on their connections to the current reader. First, CiteSee leverages a reader's reading behavior and history to capture short-term, fluid interests, scoring and highlighting inline citations to help the reader triage them. Second, it leverages papers saved in the reader's library and their publication record to understand longer-term interests, changing the colors of inline citations to familiar papers. Based on lab and field studies, CiteSee showed promise that personalized context around inline citations can allow readers to more effectively discover relevant prior work during real-world literature review tasks.",
+      "source": "discovery"
+    },
+    {
+      "kind": "figure",
+      "src": "figures/fig2.png",
+      "figNo": 2,
+      "text": "CiteSee highlights citations to familiar papers (e.g., recently read or saved in a library) as well as unfamiliar papers, to help readers avoid overlooking important citations during literature reviews. Clicking Expand surfaces additional context, such as citing sentences from recently read papers.",
+      "source": "discovery"
+    },
+    {
+      "kind": "p",
+      "text": "While augmenting inline citations helps readers triage them, many relevant papers are not cited in a paper in the first place, for example because they were published afterwards. CiteRead is a reading interface that helps readers discover how follow-on work has built on or engaged with the paper. Much like social document annotation systems, CiteRead annotates text with margin notes containing relevant commentary from citing papers. To produce these annotations automatically, CiteRead first filters citing papers for ones most relevant to the reader, then localizes them to particular spans of text in the paper being read and extracts relevant information; localization is a technical challenge because inline citations do not typically reference specific locations in the cited paper, so CiteRead looks for overlapping spans of text or falls back to the relevant section. With CiteRead, a reader can directly examine follow-on work while keeping the citation contexts of both papers. In a lab study, CiteRead helped readers better understand a paper and its follow-on work compared to a separate interface for browsing follow-on work.",
+      "source": "discovery"
+    },
+    {
+      "kind": "figure",
+      "src": "figures/fig3.png",
+      "figNo": 3,
+      "text": "CiteRead finds subsequently published citing papers, extracts the citation context, and localizes it to relevant parts of the current paper as margin notes, letting readers become aware of important follow-on work and explore it in-situ.",
+      "source": "discovery"
+    },
+    {
+      "kind": "h2",
+      "text": "Navigation and Efficient Reading",
+      "source": "efficiency"
+    },
+    {
+      "kind": "p",
+      "text": "An important part of reading a paper is knowing what and where to read. Scholars often read non-linearly, returning to a previously-read passage or jumping to a different section to satisfy an information need before jumping back. While jumping can orient reading to sections of interest, it can also distract by causing constant context-switching, especially when the reader wants a particular type of information but doesn't know precisely where to find it. We discuss two systems, Scim and Ocean, which demonstrate different approaches to helping readers navigate efficiently toward high-value information.",
+      "source": "efficiency"
+    },
+    {
+      "kind": "p",
+      "text": "Scholarly reading can be considered a type of sensemaking: a continuous interplay between information foraging, in which readers identify relevant content, and comprehension, in which readers integrate new information into their working model of the paper. Paper abstracts offer one author-crafted separation of relevant content, but can leave readers wanting additional detail that requires skimming the paper itself. Scim addresses this via an augmented reading interface that guides readers' attention using automatically-created in-situ faceted highlights, designed to be evenly distributed throughout a paper, have just the right density, and highlight several key categories of information. Because readers often skim for common types of information, Scim uses a pretrained language model to classify salient sentences into one of four facets—research objectives, novel aspects, methodology, and results—coupled with heuristics ensuring an even distribution. Usability studies showed these highlights can reduce the time it takes readers to find specific information, particularly when skimming text-dense papers or papers outside their expertise; readers learned to use both the inline highlights and a sidebar summary to augment their existing reading strategies.",
+      "source": "efficiency"
+    },
+    {
+      "kind": "figure",
+      "src": "figures/fig4.png",
+      "figNo": 4,
+      "text": "The Scim interface guides reader attention using colour highlights corresponding to discourse facets. A sidebar lets users toggle facets on and off; clicking a colour-coded snippet scrolls the reader to the relevant passage.",
+      "source": "efficiency"
+    },
+    {
+      "kind": "p",
+      "text": "Navigating between sections can be particularly challenging for blind and low-vision readers, due to limitations in auditory information access or small viewports under high magnification; even when related content is linked, a small viewport can make navigation difficult and necessitate scrolling. Ocean minimizes scrolling requirements for low-vision readers by providing bi-directional, viewport-preserving hyperlinks that enable navigating to and from associated content without disrupting the viewport. Based on interviews with low-vision readers, Ocean also allows easily revisiting portions of the paper with tabbed reading. Since papers do not always provide hyperlinks and automated link creation is imperfect, Ocean includes an authoring interface that lets readers create and share paper links during reading. A field deployment study with mixed-ability groups revealed that readers found value in creating and consuming these links, and that reader-created links can increase trust.",
+      "source": "efficiency"
+    },
+    {
+      "kind": "h2",
+      "text": "In-Situ Explanations for Better Comprehension",
+      "source": "comprehension"
+    },
+    {
+      "kind": "p",
+      "text": "Could an augmented reading application help readers understand a paper by reducing the cognitive load of reading it? We discuss three systems, ScholarPhi, Paper Plain, and Papeo, each addressing comprehension differently: augmenting papers with definitions of terms and symbols, providing plain-language summaries of passages, and connecting readers with alternative forms of expression such as talk-video clips.",
+      "source": "comprehension"
+    },
+    {
+      "kind": "p",
+      "text": "Understanding a paper requires understanding its vocabulary, which is no easy task—a typical paper may contain dozens of acronyms, symbols, and invented terms, often without accompanying definitions. ScholarPhi takes as its basis the term gloss, an extension to a reading interface that shows an explanation of a phrase when clicked. Familiar gloss designs do not work well for scientific papers, though, where glosses risk distracting readers and math symbols are difficult to unambiguously select. ScholarPhi addresses these challenges: it reduces distraction by showing multiple definitions and in-context usages within a compact tooltip; it provides position-sensitive definitions, revealing the definition that appears most recently prior to the selected usage; and it eases access to definitions of mathematical symbols, letting readers drill down into subsymbols, or select a whole formula to see definitions for all its symbols at once. In a usability study, these interactions reduced the time it took readers to answer questions about terminology, and all readers reported they would want the definition tooltips and formula diagrams available in their everyday PDF readers.",
+      "source": "comprehension"
+    },
+    {
+      "kind": "figure",
+      "src": "figures/fig5.png",
+      "figNo": 5,
+      "text": "ScholarPhi shows definitions of terms and symbols in pop-up tooltips. When a reader selects a formula, all known definitions of its symbols are shown simultaneously, and drill-down selection reaches nested subsymbols.",
+      "source": "comprehension"
+    },
+    {
+      "kind": "p",
+      "text": "Defining individual terms only addresses part of the problem: papers often contain passages so dense that individual definitions are not enough, especially for novices. With Paper Plain, when a reader finds a section difficult, they can click a button adjacent to the section header to access a plain-language summary, or gist, generated by prompting a large language model with the section text. A sidebar of common reader questions, such as what the paper found or its limitations, links to the answering passages identified by a question-answering system alongside their gists. In a usability study, readers made more frequent use of these passage summaries than definition tooltips when both were available, suggesting plain-language summaries can let readers bypass individual term definitions when seeking a broad understanding.",
+      "source": "comprehension"
+    },
+    {
+      "kind": "figure",
+      "src": "figures/fig6.png",
+      "figNo": 6,
+      "text": "Paper Plain provides in-situ plain-language summaries of passages called gists to help readers overwhelmed by complex textual passages. Readers access gists by clicking a flag next to a section header; the gists are generated by large language models.",
+      "source": "comprehension"
+    },
+    {
+      "kind": "p",
+      "text": "Sometimes the best explanation of an idea is non-textual: videos can enhance understanding while requiring less mental load, and an algorithm or interface might be better explained through an animation or screen recording than through prose. Papeo supplements papers with dynamic presentations by linking excerpts of talk videos to corresponding paper passages, using an AI-supported authoring interface where candidate links are suggested by a pretrained language model and confirmed or refined by the author. Unlike text-skimming with Scim and Paper Plain, video-skimming in Papeo combines multiple modalities to explain complex information. Our early-stage evaluations suggest readers can fluidly transition between watching video and reading text, using video to quickly understand and then descending into the text for detail when desired.",
+      "source": "comprehension"
+    },
+    {
+      "kind": "figure",
+      "src": "figures/fig7.png",
+      "figNo": 7,
+      "text": "Papeo enables authors to map segments of talk videos to relevant passages in the paper, allowing readers to fluidly switch between the two formats. Colour-coded bars show the mapping and let readers scrub through video segments for quick previews.",
+      "source": "comprehension"
+    },
+    {
+      "kind": "h2",
+      "text": "Scaffolding Synthesis with Related Work Sections",
+      "source": "synthesis"
+    },
+    {
+      "kind": "p",
+      "text": "Scientific breakthroughs often rely on scholars synthesizing multiple published works into broad overviews to identify gaps in the literature. Scholars periodically compile survey articles for this purpose, but surveys require significant time and effort and can quickly become outdated. Instead, scholars in fast-paced disciplines often rely on the related work section when they need broader background, though unlike comprehensive surveys, related work sections typically provide partial views most relevant to a single paper. There is an opportunity to build better tooling for scholars to consume and synthesize related work sections across many papers. The Threddy and Relatedly projects explored this using two different approaches: clipping and organizing research threads across papers, and directly exploring related work sections extracted across many papers.",
+      "source": "synthesis"
+    },
+    {
+      "kind": "p",
+      "text": "Clipping and note-taking is a common approach to supporting synthesis across documents, and prior work has pointed to the importance of tightly integrating clipping and synthesis support so that context-switching costs don't harm sensemaking. Threddy is a thread-focused clipping tool integrated into scholars' reading process to support literature review and discovery. Using Threddy, readers select and save sentences into a sidebar from related work sections, and the system maintains rich context for each clip, including its provenance and inline citations, so readers can navigate back to the clipped and cited papers. In the sidebar, readers organize clips into a hierarchy of threads that persists across papers read over time, and can expand coverage by exploring paper recommendations for each thread. A lab study showed Threddy lowered the interaction costs of saving clips while maintaining context, letting participants curate research threads without breaking reading flow.",
+      "source": "synthesis"
+    },
+    {
+      "kind": "p",
+      "text": "In contrast to Threddy, which improves readers' existing literature review process, Relatedly introduces a workflow that lets readers explore many related work sections across papers in an interactive search and reading interface to quickly gain a comprehensive overview of a topic. Relatedly sidesteps complex, hard-to-interpret overview structures by reusing existing related work paragraphs that already cite sets of related references with connecting descriptions. Given a query topic, Relatedly shows a list of paragraphs describing and citing relevant prior work, using a pretrained summarization model to generate short titles for each and a diversity-based ranking algorithm so readers can quickly explore different research threads. Because paragraphs of the same thread often cite overlapping prior work, Relatedly tracks paragraphs and references already explored, helping readers prioritize breadth and depth. A usability study comparing Relatedly to a strong document-centric baseline showed it led participants to write summaries rated significantly more coherent, insightful, and detailed after 20 minutes of literature review.",
+      "source": "synthesis"
+    },
+    {
+      "kind": "h2",
+      "text": "Dynamic Documents for Improved Accessibility",
+      "source": "accessibility"
+    },
+    {
+      "kind": "p",
+      "text": "A range of disabilities cause people to read scientific documents using a wide variety of devices and reading tools; blind and low vision readers may use screen readers, screen magnification, or text-to-speech. Many reading tools do not function properly on document formats designed for print, such as PDF, unless manually post-processed to add information about reading order and content type, which is rarely done for scientific documents. Figures require added alternative text to be read aloud at all, and high magnification dramatically increases the scrolling and panning required, especially for the multi-columnar formats common in scientific documents.",
+      "source": "accessibility"
+    },
+    {
+      "kind": "p",
+      "text": "One way to render legacy PDF content more accessibly is to parse and convert it into a more flexible format, such as XML or HTML, which can be formatted for mobile devices and augmented for screen readers. The SciA11y system demonstrates this approach, automatically converting 12M academic PDFs to HTML; a user study with blind and low vision participants demonstrated strong appreciation of the output, though errors remain, such as failing to distinguish footnotes from body text and difficulty parsing math equations. When available, alt text can be automatically categorized into semantic content types, enabling reading experiences that allow skipping or prioritizing certain types, complementing interfaces tailored for low-vision readers and the range of reading support systems outlined above.",
+      "source": "accessibility"
+    },
+    {
+      "kind": "h2",
+      "text": "Discussion and Future Work",
+      "source": "discussion"
+    },
+    {
+      "kind": "p",
+      "text": "There are additional directions to explore to better support scholarly activities. Towards a full-featured reading experience: one question is how to integrate the different kinds of functionality across these projects into one coherent user interface as we migrate research features into the production interface. Another is how to develop support for the social and collaborative nature of scholarly reading, since scholars leverage social networks for discovery, work in groups on literature review, and hold reading group discussions. Existing augmentations within the Semantic Reader product could imbue social information, such as signals from one's co-author network, and could scaffold community-sourced content such as reader-provided commentary. Finally is the question of how the scholarly community can step in where current AI systems fall short, such as fixing improperly-extracted content, which is especially problematic for interfaces such as SciA11y.",
+      "source": "discussion"
+    },
+    {
+      "kind": "p",
+      "text": "Advancing AI for scholarly documents: this project presents an opportunity for further AI research in scholarly document processing, paired with human-centered research grounded in user-validated systems. The bar for deploying AI models to support real-world reading is high; even slight model errors can have detrimental effects on readers. Until recently, interface design required months of developing bespoke AI models, a barrier to quickly iterating designs. Recent advances in scaling large language models have altered this landscape, enabling researchers to experiment with new NLP capabilities at relatively low cost, lowering the cost of human-centered AI design by incorporating user feedback earlier in development. When developing Paper Plain, for example, LLMs let us quickly test different granularities of plain language summaries with participants, eschewing expensive changes to data requirements and model retraining. We will revisit designs relying on bespoke AI models to see whether LLMs can close the gap to production, and explore whether LLMs can power new interactions. While these models can occasionally generate factually incorrect text on scientific content, we remain cautiously optimistic about addressing their limitations.",
+      "source": "discussion"
+    },
+    {
+      "kind": "p",
+      "text": "Ethics of augmented papers: all these new reading interfaces pose important ethical considerations requiring further research. One aspect that arises with any system elevating certain content over others is bias; using signals such as citation counts risks a rich-get-richer effect, so systems such as CiteSee or Relatedly should carefully consider additional relevance signals to surface newer and overlooked papers. Another tension is the potential discrepancy between author and reader desires for how a work is presented and how much control authors should have; in our work on Papeo, authors desired control over the placement of talk video snippets even as they found automated mapping helpful, though authors may lack the expertise to know what non-experts are confused by. A related issue is that systems for more efficient reading or synthesis may encourage readers to take shortcuts leading to incorrect understanding; instead, our systems should enable triage so readers dedicate careful attention when content is important. A final consideration is the ethical reuse of a paper's contents to support reader experiences outside of it, and its licensing implications; CiteRead extracts citances into the cited paper, and Relatedly extracts related work sections for users to explore.",
+      "source": "discussion"
+    },
+    {
+      "kind": "h2",
+      "text": "Conclusion",
+      "source": "conclusion"
+    },
+    {
+      "kind": "p",
+      "text": "This paper describes the Semantic Reader Project, which currently consists of ten research prototypes focusing on supporting scientists around Discovery, Efficiency, Comprehension, Synthesis, and Accessibility when reading research papers. Validating our approach of augmenting existing PDFs, we have seen tremendous adoption of the freely-available Semantic Reader product, which has grown to 10k weekly users. While we focused on augmenting PDF documents to support common scholar reading practices, all of our reading interfaces are built with web technologies, allowing these novel interactions to extend to future publication formats rendered in web browsers. We plan to continue experimenting with novel AI-powered intelligent reading interfaces, as well as migrating successful interactive features into the product. Finally, we offer a collection of freely-available resources to the larger research community, including datasets of open-access research papers, APIs for accessing the academic citation graph, machine learning models for processing research papers, and open-source software for rendering and augmenting PDF documents. We hope these resources enable and encourage the broader research community to work on exciting novel intelligent reading interfaces for research papers with us.",
+      "source": "conclusion"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "level": 5,
+  "voice": "rewrite",
+  "blocks": [
+    {
+      "kind": "h2",
+      "text": "The problem",
+      "source": "intro"
+    },
+    {
+      "kind": "p",
+      "text": "Research papers are dense, and there are more of them every year. Finding a paper got easy once search engines came along. But reading one still means staring at a flat PDF, almost the same as decades ago. A team of researchers wondered if AI could fix this, making papers easier to read and more accessible, without even changing the PDF. They call their effort the Semantic Reader Project, and they built ten small tools to test the idea.",
+      "source": "intro"
+    },
+    {
+      "kind": "h2",
+      "text": "Finding the right papers",
+      "source": "discovery"
+    },
+    {
+      "kind": "p",
+      "text": "First, they looked at how readers discover new papers. A paper might link to hundreds of others, and it is hard to know which matter to you. CiteSee highlights citations based on papers you have already read or saved, so the right ones stand out. CiteRead does the opposite: it shows newer papers that later cited the one you are reading, as notes in the margin.",
+      "source": "discovery"
+    },
+    {
+      "kind": "h2",
+      "text": "Reading faster",
+      "source": "efficiency"
+    },
+    {
+      "kind": "p",
+      "text": "Next comes the problem of reading efficiently. Nobody reads a paper start to finish; they skim around for what they need. Scim highlights sentences by type, like the results or the method, so your eyes go straight there. Ocean helps low-vision readers jump between related parts of a paper without losing their place, and even lets them create their own shortcuts.",
+      "source": "efficiency"
+    },
+    {
+      "kind": "h2",
+      "text": "Understanding hard parts",
+      "source": "comprehension"
+    },
+    {
+      "kind": "p",
+      "text": "Then there is understanding what you read. Papers are full of strange terms and symbols. ScholarPhi pops up a definition the moment you click a word or symbol. Paper Plain goes further, turning a confusing paragraph into a short, plain-English summary. And Papeo links paper passages to matching clips from recorded talks, so you can watch instead of decode.",
+      "source": "comprehension"
+    },
+    {
+      "kind": "h2",
+      "text": "Tying papers together",
+      "source": "synthesis"
+    },
+    {
+      "kind": "p",
+      "text": "Understanding one paper is not enough; scholars must connect ideas across many papers. Threddy lets readers clip interesting sentences into organized notes as they read. Relatedly lets them search across many papers' related-work sections at once, building a big-picture view fast.",
+      "source": "synthesis"
+    },
+    {
+      "kind": "h2",
+      "text": "Reading for everyone",
+      "source": "accessibility"
+    },
+    {
+      "kind": "p",
+      "text": "Reading also has to work for everyone. Plain PDFs are bad for screen readers and small phone screens. SciA11y converts millions of PDFs into cleaner, more accessible web pages, which blind and low-vision readers appreciated when they tried it.",
+      "source": "accessibility"
+    },
+    {
+      "kind": "h2",
+      "text": "What's next",
+      "source": "discussion"
+    },
+    {
+      "kind": "p",
+      "text": "Finally, the team looked ahead. They want to combine these tools into one smooth reading experience, and make reading more social by letting readers share notes. New AI language models are making the tools cheaper to build. But they also raise real questions, like whether highlighting popular papers unfairly buries newer ones.",
+      "source": "discussion"
+    },
+    {
+      "kind": "h2",
+      "text": "The upshot",
+      "source": "conclusion"
+    },
+    {
+      "kind": "p",
+      "text": "In the end, this project built ten small, smart helpers instead of one giant redesign. Several are already part of a free tool called the Semantic Reader, used by thousands of people every week, with the code and data shared freely for others to build on.",
+      "source": "conclusion"
+    }
+  ]
+}

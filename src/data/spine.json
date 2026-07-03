@@ -1,0 +1,10 @@
+[
+  {"id":"intro",        "label":"§1 Introduction",   "role":"Intro"},
+  {"id":"discovery",    "label":"§2 Unlocking Citations for Discovery",      "role":"Systems"},
+  {"id":"efficiency",   "label":"§3 Navigation and Efficient Reading",     "role":"Systems"},
+  {"id":"comprehension","label":"§4 In-Situ Explanations for Better Comprehension",  "role":"Systems"},
+  {"id":"synthesis",    "label":"§5 Scaffolding Synthesis with Related Work Sections",      "role":"Systems"},
+  {"id":"accessibility","label":"§6 Dynamic Documents for Improved Accessibility",  "role":"Systems"},
+  {"id":"discussion",   "label":"§7 Discussion and Future Work",     "role":"Discussion"},
+  {"id":"conclusion",   "label":"§8 Conclusion",     "role":"Conclusion"}
+]
